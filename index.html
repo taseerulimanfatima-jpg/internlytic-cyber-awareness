@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internlytic Cyber Awareness Training Portal</title>
+<meta name="description" content="Learn phishing, password safety and secure coding with an interactive quiz, password meter and checklist.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23080F1E%27/%3E%3Crect x=%277%27 y=%277%27 width=%2711%27 height=%2711%27 rx=%273%27 fill=%27%2320D9C2%27/%3E%3Crect x=%2714%27 y=%2714%27 width=%2711%27 height=%2711%27 rx=%273%27 fill=%27%235278FF%27/%3E%3C/svg%3E">
+<meta name="theme-color" content="#080F1E">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#home">Internlytic <span>Cyber Awareness</span></a>
+  <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
+  <nav id="mainNav" aria-label="Main">
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#learn" data-nav="learn">Learn</a>
+    <a href="#quiz" data-nav="quiz">Quiz</a>
+    <a href="#password" data-nav="password">Password Checker</a>
+    <a href="#coding" data-nav="coding">Secure Coding</a>
+    <a href="#progress" data-nav="progress">Progress <b id="navPct">0%</b></a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section id="home" data-page>
+  <div class="hero">
+    <div>
+      <h1>Spot the trap before you click it.</h1>
+      <p class="lead">Learn to recognize phishing, build safer passwords and write more secure code. Practice with fictional scenarios and track your progress. Everything runs in your browser.</p>
+      <div class="actions">
+        <a class="btn primary" href="#learn">Start learning</a>
+        <a class="btn" href="#quiz">Take the quiz</a>
+      </div>
+    </div>
+    <div class="spec" aria-label="Example phishing message with red flags">
+      <small>Fictional example. Learn to spot the red flags.</small>
+      <div class="msg"><small>From: Example Bank Security</small>Your account is locked. <mark>Verify within 1 hour</mark> at <mark>http://secure-examplebank-login.example.test</mark></div>
+      <ul class="flags"><li>Urgent deadline</li><li>Look-alike domain</li><li>Fear tactic</li></ul>
+    </div>
+  </div>
+
+  <h2 class="sec">Your snapshot</h2>
+  <p class="sub">Calculated from your own activity in this browser.</p>
+  <div class="stats strip" id="homeStats"></div>
+
+  <h2 class="sec">What you can do here</h2>
+  <div class="grid bento">
+    <a class="tile" href="#learn"><h3>Learning center</h3><p>Phishing, password safety and suspicious links, with warning signs and takeaways.</p></a>
+    <a class="tile" href="#quiz"><h3>Cybersecurity quiz</h3><p>Decide if each fictional message is safe or unsafe and see why.</p></a>
+    <a class="tile" href="#password"><h3>Password checker</h3><p>Test demo passwords locally. Nothing is saved or sent.</p></a>
+    <a class="tile" href="#coding"><h3>Secure coding checklist</h3><p>Validation, hashing, error handling, injection and secrets.</p></a>
+    <a class="tile" href="#progress"><h3>Progress dashboard</h3><p>Your score, answers, attempts, achievements and completion.</p></a>
+  </div>
+
+  <h2 class="sec">Learning modules</h2>
+  <p class="sub">Short lessons with warning signs, safe habits and a key takeaway.</p>
+  <div class="grid" id="homePreview"></div>
+
+  <aside class="notice" aria-label="Safety disclaimer">
+    <h2>Educational use and safe testing boundaries</h2>
+    <ul>
+      <li>This is an educational project, not a complete security audit or a substitute for professional advice.</li>
+      <li>All quiz messages, brands and links are fictional. Reserved example domains are shown as text and never loaded.</li>
+      <li>Use demo passwords only. Never type a real password into any checker.</li>
+      <li>There is no backend, database, tracking or login. Only scores and ticks are saved in your own browser.</li>
+      <li>Do not use these techniques against real people or systems.</li>
+    </ul>
+  </aside>
+</section>
+
+<section id="learn" data-page hidden>
+  <h1>Learning center</h1>
+  <p class="lead">Three beginner modules. Follow them in order or jump to any topic, then mark each one complete.</p>
+  <div id="modules" class="stack"></div>
+</section>
+
+<section id="quiz" data-page hidden>
+  <h1>Cybersecurity quiz</h1>
+  <p class="lead">Read each fictional message and decide if it is safe or unsafe.</p>
+  <div id="quizBox" class="card"></div>
+</section>
+
+<section id="password" data-page hidden>
+  <h1>Password strength analyzer</h1>
+  <p class="lead">An educational tool that explains how a password is scored, then suggests improvements.</p>
+  <div class="card">
+    <span class="demo-badge">Local educational demonstration</span>
+    <div class="privacy"><strong>Privacy and security</strong>
+      <ul>
+        <li>Checked only inside this browser tab. The page code makes no network requests. When deployed with the included security headers, the browser also blocks them.</li>
+        <li>Never stored, logged or sent. Not saved in localStorage, sessionStorage or cookies.</li>
+        <li>Cleared when you press Clear, leave this page, close the tab, or after 2 minutes of inactivity.</li>
+        <li>Use demo passwords only. Never type a real password into a tool you do not fully trust.</li>
+      </ul>
+    </div>
+    <label for="pw">Demo password</label>
+    <div class="row">
+      <input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="128" placeholder="Try: Summer2026 or a long passphrase" aria-describedby="pwLen">
+      <button id="pwToggle" class="btn" type="button" aria-pressed="false">Show</button>
+      <button id="pwClear" class="btn" type="button">Clear</button>
+    </div>
+    <div class="meter" id="meter" data-level="none" role="status" aria-live="polite">
+      <div class="bar"><i></i></div>
+      <div class="mrow"><strong id="pwLabel">Enter a password to begin</strong><span id="pwScore" class="muted"></span></div>
+    </div>
+    <p id="pwLen" class="muted"></p>
+    <p id="pwNote" class="muted" role="status"></p>
+    <h2 class="subh">How the score is built</h2>
+    <div id="pwBreak" class="brk"></div>
+    <h2 class="subh">Checks</h2>
+    <ul id="pwRules" class="rules"></ul>
+    <h2 class="subh">Suggestions</h2>
+    <ul id="pwTips" class="tips"><li>Type a demo password to see suggestions.</li></ul>
+    <details class="how"><summary>How the scoring works and its limits</summary>
+      <ul>
+        <li><b>Length (0 to 40):</b> 2 points per character, up to 20 characters. Length is the strongest factor.</li>
+        <li><b>Variety (0 to 20):</b> 5 points for each type used (lowercase, uppercase, number, symbol). Kept small on purpose, because variety alone does not make a password secure.</li>
+        <li><b>Predictability (0 to 40):</b> starts full and loses points for common passwords, common words, runs like abc, 123 or qwe, repeated characters, year endings and very few different characters.</li>
+        <li><b>Levels:</b> Weak 0 to 49, Medium 50 to 74, Strong 75 to 100. Under 8 characters, a common password, or very few different characters is always Weak. Strong also needs 12 or more characters and no common word.</li>
+        <li><b>Limits:</b> this is an educational estimate. It cannot know whether a password was leaked or is reused on other sites. Use a unique password per account and turn on multi-factor authentication.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section id="coding" data-page hidden>
+  <h1>Secure coding checklist</h1>
+  <p class="lead">Open each practice, compare the unsafe and safer code, then tick it when you understand it.</p>
+  <div class="card"><strong id="clText">0 of 0 practices completed</strong><progress id="clBar" max="1" value="0" aria-label="Checklist completion"></progress></div>
+  <div id="checklist" class="stack"></div>
+  <p class="muted">This is an educational checklist, not a substitute for a complete security audit.</p>
+</section>
+
+<section id="progress" data-page hidden>
+  <h1>Your progress</h1>
+  <p class="lead">Calculated only from your activity in this browser.</p>
+  <div id="progressBox"></div>
+</section>
+
+</main>
+<footer class="foot">Educational demo for Internlytic Technologies. All examples are fictional. No data is collected.</footer>
+</body>
+</html>
